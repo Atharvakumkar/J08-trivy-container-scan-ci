@@ -1,0 +1,10 @@
+.git
+.gitignore
+Jenkinsfile
+README.md
+.trivyignore
+trivy-report.json
+__pycache__
+*.pyc
+venv
+.venv

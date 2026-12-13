@@ -1,0 +1,3 @@
+# Add approved, risk-accepted CVE IDs below with an expiration date and justification.
+# Example:
+# CVE-2024-00000 exp:2027-01-01 # Risk accepted: affected code path unreachable in runtime

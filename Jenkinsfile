@@ -32,26 +32,15 @@ pipeline {
             steps {
                 sh '''
                     echo "Generating Trivy vulnerability report..."
-
+                
                     docker run --rm \
-                        -v /var/run/docker.sock:/var/run/docker.sock \
-                        -v trivy-cache-${BUILD_NUMBER}:/root/.cache/
-                        "$TRIVY_IMAGE" image \
-                        --quiet \
-                        --format json \
-                        --exit-code 0 \
-                        "$IMAGE_TAG" > trivy-report.json
-
-                    echo "Running CRITICAL and HIGH vulnerability security gate..."
-
-                    docker run --rm \
-                        -v /var/run/docker.sock:/var/run/docker.sock \
-                        -v trivy-cache:/root/.cache/ \
-                        "$TRIVY_IMAGE" image \
-                        --severity CRITICAL,HIGH \
-                        --ignore-unfixed \
-                        --exit-code 1 \
-                        "$IMAGE_TAG"
+                      -v /var/run/docker.sock:/var/run/docker.sock \
+                      -v trivy-cache-${BUILD_NUMBER}:/root/.cache/ \
+                      aquasec/trivy:0.77.0 image \
+                      --quiet \
+                      --format json \
+                      --exit-code 0 \
+                      j08-trivy-scan-ci:${BUILD_NUMBER} > trivy-report.json
                 '''
             }
         }

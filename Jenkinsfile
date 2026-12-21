@@ -35,7 +35,7 @@ pipeline {
 
                     docker run --rm \
                         -v /var/run/docker.sock:/var/run/docker.sock \
-                        -v trivy-cache:/root/.cache/ \
+                        -v trivy-cache-${BUILD_NUMBER}:/root/.cache/
                         "$TRIVY_IMAGE" image \
                         --quiet \
                         --format json \
